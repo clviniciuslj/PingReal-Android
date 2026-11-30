@@ -221,7 +221,7 @@ class TerminalPage(
             textSize = 15f
             setTextColor(ui.white)
             setHintTextColor(ui.muted)
-            hint = "IP ou host (vários, com vírgula)"
+            hint = "IP ou host (vírgula = vários)"
             // A dica em Barlow (cabe inteira); o que se digita, na fonte do console.
             typeface = Fonts.regular
             background = null
@@ -928,7 +928,7 @@ class TerminalPage(
         // Depois de um ping há um resumo; depois de um traceroute (ou nada) só o texto do console.
         val pingReport = sessions.isNotEmpty() && lastRun == Run.PING
         val options = if (pingReport) {
-            arrayOf("Enviar resumo (texto)", "Enviar imagem (gráfico + estatísticas)", "Copiar console")
+            arrayOf("Enviar resumo (texto)", "Enviar imagem", "Copiar console")
         } else {
             arrayOf("Enviar console", "Copiar console")
         }
@@ -938,7 +938,7 @@ class TerminalPage(
                 when {
                     which == options.size - 1 -> copyConsole()
                     pingReport && which == 0 -> host.shareText(reportText())
-                    pingReport && which == 1 -> host.shareImage(reportTitle(), reportBody(), chart)
+                    pingReport && which == 1 -> host.shareImage(reportTitle(), reportBody(), null)
                     else -> host.shareText(buffer.toString())
                 }
             }

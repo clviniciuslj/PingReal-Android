@@ -342,8 +342,17 @@ class MainActivity : Activity(), PageHost {
         }
 
         // ---- cabeçalho: marca centralizada com o status embaixo; opções à direita ----
-        val header = FrameLayout(this).apply { setPadding(0, ui.dp(2), 0, ui.dp(4)) }
-        statusText = ui.medium("Pronto", 12f, ui.muted)
+        val header = FrameLayout(this).apply { setPadding(0, ui.dp(2), 0, ui.dp(6)) }
+        val brand = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(BrandMarkView(this@MainActivity), ui.lp(ui.dp(24), ui.dp(24)).apply { marginEnd = ui.dp(8) })
+            addView(ui.tv("PingLab", 22f, ui.white).apply {
+                typeface = Fonts.bold
+                letterSpacing = 0.01f
+            })
+        }
+        statusText = ui.medium("Pronto", 11f, ui.muted)
         statusDot = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(ui.muted)
@@ -357,7 +366,8 @@ class MainActivity : Activity(), PageHost {
         val center = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            addView(status, ui.lp(-2, -2))
+            addView(brand, ui.lp(-2, -2))
+            addView(status, ui.lp(-2, -2).apply { topMargin = ui.dp(1) })
         }
         header.addView(center, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
         val more = IconView(this, IconView.MORE, 22f).apply {
